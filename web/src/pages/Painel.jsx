@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../App.jsx";
 import { api, mensagemDeErro } from "../api.js";
-import { dataBR, moeda, moedaCurta, nomeMes, numero, saudacao } from "../format.js";
-import { Aviso, Carregando, FaixaTarja, Icone, SeloValidade, Vazio } from "../components/ui.jsx";
+import { dataBR, moeda, moedaCurta, nomeMes, numero, periodoDoDia } from "../format.js";
+import { Aviso, Carregando, Contador, FaixaTarja, Icone, SeloValidade, Vazio } from "../components/ui.jsx";
+import { MarcaIcone } from "../components/Logo.jsx";
 import { GraficoArea, GraficoBarrasHorizontais, GraficoColunas, GraficoRosca } from "../components/Graficos.jsx";
 
 const PRAZOS = [30, 60, 90];
@@ -35,7 +36,7 @@ export default function Painel() {
     <>
       <div className="cabecalho">
         <div>
-          <h1>{saudacao()}, {usuario?.nome?.split(" ")[0]}</h1>
+          <h1>{periodoDoDia().saudacao}, {usuario?.nome?.split(" ")[0]}</h1>
           <p className="subtitulo">Hoje é {hoje}. Veja o que precisa de atenção no estoque.</p>
         </div>
       </div>
@@ -44,13 +45,14 @@ export default function Painel() {
 
       {dados && (
         <>
-          <section className="painel-indicadores">
+          <section className="painel-indicadores escalonado">
             <div className="estoque-resumo">
+              <MarcaIcone tamanho={120} />
               <span className="estoque-rotulo">Valor do estoque a preço de custo</span>
-              <strong className="estoque-valor">{moeda(dados.resumo.valor_estoque)}</strong>
+              <strong className="estoque-valor"><Contador valor={Number(dados.resumo.valor_estoque)} formatar={moeda} duracao={1100} /></strong>
               <div className="estoque-detalhes">
-                <span><strong>{numero(dados.resumo.unidades_estoque)}</strong> unidades</span>
-                <span><strong>{numero(dados.resumo.medicamentos_com_estoque)}</strong> medicamentos com saldo</span>
+                <span><strong><Contador valor={dados.resumo.unidades_estoque} /></strong> unidades</span>
+                <span><strong><Contador valor={dados.resumo.medicamentos_com_estoque} /></strong> medicamentos com saldo</span>
               </div>
             </div>
             <Indicador tom="perigo" icone="alerta" valor={dados.resumo.lotes_vencidos}
@@ -66,7 +68,7 @@ export default function Painel() {
 
           {graficos && (
             <>
-              <div className="painel-graficos">
+              <div className="painel-graficos escalonado">
                 <section className="bloco">
                   <div className="bloco-topo">
                     <h2>Vendas dos últimos 30 dias</h2>
@@ -106,7 +108,7 @@ export default function Painel() {
                   />
                 </section>
               </div>
-              <div className="painel-graficos">
+              <div className="painel-graficos escalonado">
                 <section className="bloco">
                   <div className="bloco-topo">
                     <h2>Vencimentos nos próximos 6 meses</h2>
@@ -222,7 +224,7 @@ function Indicador({ tom, icone, valor, rotulo, detalhe }) {
   return (
     <div className={`indicador tom-${tom}`}>
       <div className="indicador-icone"><Icone nome={icone} /></div>
-      <span className="indicador-valor">{numero(valor)}</span>
+      <span className="indicador-valor"><Contador valor={valor} /></span>
       <div>
         <div className="indicador-rotulo">{rotulo}</div>
         <div className="indicador-detalhe">{detalhe}</div>
