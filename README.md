@@ -61,7 +61,7 @@ Os avisos são ligados em Configurações. Os canais dependem de variáveis de a
 - E-mail: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` e `SMTP_FROM`
 - WhatsApp: `WHATSAPP_API_URL`, `WHATSAPP_INSTANCIA` e `WHATSAPP_TOKEN` (Evolution API)
 
-A API confere o horário a cada minuto. No plano gratuito do Render ela hiberna, então use um agendador externo (como o cron-job.org) chamando `GET /api/avisos/disparar?chave=AVISOS_CHAVE` uma vez por dia.
+A API confere o horário a cada minuto, mas no plano gratuito do Render ela hiberna sem uso. Por isso o repositório traz o agendador `.github/workflows/avisos.yml`, que chama `GET /api/avisos/disparar` de hora em hora, das 7h às 20h. A API só envia depois do horário configurado e no máximo uma vez por dia. Para ligar, cadastre no GitHub (Settings, Secrets and variables, Actions) os segredos `AVISOS_URL`, com o endereço da API, e `AVISOS_CHAVE`, com o mesmo valor da variável `AVISOS_CHAVE` gerada pelo Render.
 
 ## SNGPC
 
@@ -73,6 +73,8 @@ O arquivo gerado em Relatórios segue a estrutura de entradas, saídas e perdas 
 cd server
 npm test
 ```
+
+A cada envio para a `main` e a cada pull request, o GitHub Actions (`.github/workflows/ci.yml`) roda os testes da API com um PostgreSQL próprio e compila a interface.
 
 ## Publicação
 

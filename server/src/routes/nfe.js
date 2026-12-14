@@ -15,7 +15,7 @@ nfeRouter.post(
     const nfe = lerNfe(xml);
 
     const jaImportada = nfe.nota.chave
-      ? (await query("SELECT COUNT(*)::INTEGER AS n FROM lotes WHERE nota_fiscal = $1", [nfe.nota.chave])).rows[0].n > 0
+      ? (await query("SELECT 1 FROM notas_importadas WHERE chave = $1", [nfe.nota.chave])).rowCount > 0
       : false;
     const fornecedor = nfe.fornecedor.cnpj
       ? (await query("SELECT id, nome FROM fornecedores WHERE cnpj = $1", [nfe.fornecedor.cnpj])).rows[0]
@@ -80,10 +80,6 @@ nfeRouter.post(
   wrap(async (req, res) => {
     const d = importarSchema.parse(req.body);
     const resultado = await transaction(async (db) => {
-      if (d.nota.chave) {
-        const dup = await db.query("SELECT COUNT(*)::INTEGER AS n FROM lotes WHERE nota_fiscal = $1", [d.nota.chave]);
-        if (dup.rows[0].n > 0) throw new HttpError(409, "Esta nota já foi importada.");
-      }
       let fornecedorId = null;
       if (d.fornecedor.cnpj) {
         const existente = await db.query("SELECT id FROM fornecedores WHERE cnpj = $1", [d.fornecedor.cnpj]);
@@ -95,6 +91,15 @@ nfeRouter.post(
           [d.fornecedor.nome, d.fornecedor.cnpj || null, d.fornecedor.telefone || null]
         );
         fornecedorId = novo.rows[0].id;
+      }
+      if (d.nota.chave) {
+        // A chave é a trava: duas importações simultâneas da mesma nota não passam daqui
+        const registro = await db.query(
+          `INSERT INTO notas_importadas (chave, numero, fornecedor_id, usuario_id) VALUES ($1, $2, $3, $4)
+           ON CONFLICT (chave) DO NOTHING`,
+          [d.nota.chave, d.nota.numero || null, fornecedorId, req.usuario.id]
+        );
+        if (registro.rowCount === 0) throw new HttpError(409, "Esta nota já foi importada.");
       }
 
       let lotesCriados = 0;

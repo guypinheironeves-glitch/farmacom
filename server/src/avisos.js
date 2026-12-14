@@ -81,6 +81,7 @@ async function enviarWhatsapp(numero, resumo) {
 export async function enviarAvisos({ forcar = false } = {}) {
   const config = await lerConfiguracao("avisos");
   if (!config.ativo && !forcar) return { enviado: false, motivo: "Avisos desativados." };
+  if (!forcar && config.ultimo_envio === hojeISO()) return { enviado: false, motivo: "O resumo de hoje já foi enviado." };
   const canais = canaisDisponiveis();
   const resumo = await montarResumo(config.dias_validade);
   const resultados = [];

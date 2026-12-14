@@ -4,7 +4,7 @@ import { query } from "../db.js";
 import { HttpError, wrap } from "../http-error.js";
 import { somenteAdministrador } from "../auth.js";
 import { lerConfiguracao, salvarConfiguracao } from "../configuracoes.js";
-import { canaisDisponiveis, enviarAvisos, montarResumo } from "../avisos.js";
+import { canaisDisponiveis, enviarAvisos, montarResumo, verificarHorario } from "../avisos.js";
 import { cnpjValido, cpfValido, digitos } from "../validacao.js";
 
 export const configuracoesRouter = Router();
@@ -92,7 +92,9 @@ export async function dispararExterno(req, res, next) {
   try {
     const chave = process.env.AVISOS_CHAVE;
     if (!chave || req.query.chave !== chave) throw new HttpError(403, "Chave inválida.");
-    res.json(await enviarAvisos());
+    // Respeita o horário configurado e envia no máximo uma vez por dia,
+    // então o agendador externo pode chamar a rota de hora em hora
+    res.json((await verificarHorario()) || { enviado: false, motivo: "Fora do horário configurado, avisos desativados ou resumo já enviado hoje." });
   } catch (err) {
     next(err);
   }

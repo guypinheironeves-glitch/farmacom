@@ -110,6 +110,41 @@ test("NF-e: reconhece itens pelo código de barras e importa lotes uma única ve
   assert.equal(repetida.status, 409);
 });
 
+test("NF-e: nota já importada é barrada mesmo quando todos os lotes já existiam", async () => {
+  const med = await request(app).post("/api/medicamentos").set(como(admin)).send({ nome: "Teste nota repetida" });
+  await request(app).post(`/api/medicamentos/${med.body.id}/lotes`).set(como(admin))
+    .send({ codigo: "NR1", validade: hojeISO(200), quantidade_inicial: 5 });
+  const corpo = {
+    nota: { chave: "25261212345678000195550010000099991000099990", numero: "9999" },
+    fornecedor: { nome: "Distribuidora Teste" },
+    itens: [{ medicamento_id: med.body.id, valor_unitario: 1, lotes: [{ codigo: "NR1", validade: hojeISO(200), quantidade: 10 }] }],
+  };
+  assert.equal((await request(app).post("/api/nfe/importar").set(como(admin)).send(corpo)).status, 201);
+  assert.equal((await request(app).post("/api/nfe/importar").set(como(admin)).send(corpo)).status, 409);
+  const detalhe = await request(app).get(`/api/medicamentos/${med.body.id}`).set(como(admin));
+  assert.equal(detalhe.body.saldo_total, 15);
+});
+
+test("atendente não edita validade de lote nem faz contagem de estoque", async () => {
+  const med = await request(app).post("/api/medicamentos").set(como(admin)).send({ nome: "Teste permissão de lote" });
+  const lote = await request(app).post(`/api/medicamentos/${med.body.id}/lotes`).set(como(admin))
+    .send({ codigo: "PL1", validade: hojeISO(-5), quantidade_inicial: 4 });
+  const edicao = await request(app).put(`/api/lotes/${lote.body.id}`).set(como(atendente))
+    .send({ codigo: "PL1", validade: hojeISO(300) });
+  assert.equal(edicao.status, 403);
+  const contagem = await request(app).post(`/api/lotes/${lote.body.id}/inventario`).set(como(atendente)).send({ contagem: 50 });
+  assert.equal(contagem.status, 403);
+});
+
+test("disparo externo dos avisos exige a chave", async () => {
+  process.env.AVISOS_CHAVE = "chave-de-teste";
+  assert.equal((await request(app).get("/api/avisos/disparar?chave=errada")).status, 403);
+  const res = await request(app).get("/api/avisos/disparar?chave=chave-de-teste");
+  assert.equal(res.status, 200);
+  assert.equal(res.body.enviado, false);
+  delete process.env.AVISOS_CHAVE;
+});
+
 test("NF-e: arquivo que não é nota fiscal é recusado", async () => {
   const res = await request(app).post("/api/nfe/analisar").set(como(admin)).send({ xml: "<pedido><item/></pedido>" });
   assert.equal(res.status, 400);
@@ -162,7 +197,7 @@ test("migração recria um banco antigo sem perder a possibilidade de rodar de n
   await resetar();
   await pool.query("CREATE TABLE usuarios (id SERIAL PRIMARY KEY)");
   const primeira = await migrar();
-  assert.deepEqual(primeira, ["001_inicial.sql"]);
+  assert.deepEqual(primeira, ["001_inicial.sql", "002_notas_importadas.sql"]);
   assert.deepEqual(await migrar(), []);
   await seedDatabase();
 });

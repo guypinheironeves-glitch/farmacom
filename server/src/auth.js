@@ -2,11 +2,13 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import rateLimit from "express-rate-limit";
+import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { query } from "./db.js";
 import { HttpError, wrap } from "./http-error.js";
 
-const SECRET = process.env.JWT_SECRET || "troque-este-segredo-em-producao";
+// Sem JWT_SECRET, usa um segredo aleatório: a API funciona, mas os logins caem a cada reinício
+const SECRET = process.env.JWT_SECRET || randomBytes(32).toString("hex");
 const EXPIRA_EM = "8h";
 
 export const authRouter = Router();

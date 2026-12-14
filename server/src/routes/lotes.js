@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { hojeISO, query, transaction } from "../db.js";
 import { HttpError, parseId, wrap } from "../http-error.js";
+import { somenteAdministrador } from "../auth.js";
 
 export const lotesRouter = Router();
 
@@ -38,6 +39,7 @@ lotesRouter.get(
 
 lotesRouter.put(
   "/:id",
+  somenteAdministrador,
   wrap(async (req, res) => {
     const id = parseId(req.params.id);
     const d = edicaoSchema.parse(req.body);
@@ -53,6 +55,7 @@ lotesRouter.put(
 
 lotesRouter.post(
   "/:id/inventario",
+  somenteAdministrador,
   wrap(async (req, res) => {
     const id = parseId(req.params.id);
     const d = inventarioSchema.parse(req.body);

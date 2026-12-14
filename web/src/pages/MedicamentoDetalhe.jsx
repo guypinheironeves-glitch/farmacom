@@ -129,8 +129,8 @@ export default function MedicamentoDetalhe() {
                     <td className="num">{l.preco_custo === null ? "-" : moeda(l.preco_custo)}</td>
                     <td className="num">{numero(l.saldo)}</td>
                     <td className="num acoes-lote">
-                      <button className="botao botao-pequeno" onClick={() => setLoteEditado(l)}>Editar</button>
-                      <button className="botao botao-pequeno" onClick={() => setContando(l)} title="Conferir a quantidade física do lote">Contar</button>
+                      {admin && <button className="botao botao-pequeno" onClick={() => setLoteEditado(l)}>Editar</button>}
+                      {admin && <button className="botao botao-pequeno" onClick={() => setContando(l)} title="Conferir a quantidade física do lote">Contar</button>}
                       <button className="botao botao-pequeno" onClick={() => setMovLote({ ...l, medicamento_id: med.id, controle_especial: med.controle_especial })}>
                         Movimentar
                       </button>

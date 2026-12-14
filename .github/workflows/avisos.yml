@@ -1,0 +1,29 @@
+name: Avisos diários
+
+# A API gratuita do Render hiberna e o agendador interno para junto.
+# Este agendador acorda a API de hora em hora, das 7h às 20h (horário de Brasília).
+# A API só envia quando passa do horário configurado e no máximo uma vez por dia.
+# Configure em Settings > Secrets and variables > Actions:
+#   AVISOS_URL   endereço da API, ex.: https://farmacom-api.onrender.com
+#   AVISOS_CHAVE mesmo valor da variável AVISOS_CHAVE da API no Render
+
+on:
+  schedule:
+    - cron: "0 10-23 * * *"
+  workflow_dispatch:
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar a API
+        env:
+          AVISOS_URL: ${{ secrets.AVISOS_URL }}
+          AVISOS_CHAVE: ${{ secrets.AVISOS_CHAVE }}
+        run: |
+          if [ -z "$AVISOS_URL" ] || [ -z "$AVISOS_CHAVE" ]; then
+            echo "Segredos AVISOS_URL e AVISOS_CHAVE não configurados. Nada a fazer."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --retry 4 --retry-delay 20 --retry-all-errors --max-time 120 \
+            --get --data-urlencode "chave=$AVISOS_CHAVE" "${AVISOS_URL%/}/api/avisos/disparar"

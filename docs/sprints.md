@@ -17,9 +17,17 @@ Toda alteração passa por revisão antes de ir para a `main`. Os três integran
 - **Gabriel:** conduz as reuniões da Sprint e revisa as telas
 - **João Guilherme:** revisa os testes e acompanha a publicação no Render
 
+## Entregue depois do MVP
+
+- Cadastro de usuários com dois perfis (administrador e atendente)
+- Entrada de lotes pela nota fiscal de compra (XML da NF-e)
+- Geração do arquivo para o SNGPC, com conferência de pendências
+- Exportação de relatórios em PDF
+- Contagem de inventário e estorno de movimentações
+- Avisos diários por e-mail e WhatsApp
+
 ## Próximos passos
 
-- Cadastro de usuários e perfis (proprietário e balconista)
-- Entrada de lotes pela nota fiscal de compra (XML da NF-e)
-- Geração do arquivo para o SNGPC
-- Exportação de relatórios em PDF
+- Validar o arquivo do SNGPC no ambiente de testes da Anvisa
+- Integração com o PDV e emissão de NFC-e
+- Tabelas de preço (PMC e PBM)
