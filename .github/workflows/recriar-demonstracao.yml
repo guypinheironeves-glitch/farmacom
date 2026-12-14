@@ -15,9 +15,6 @@ on:
 jobs:
   recriar:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: server
     steps:
       - name: Conferir confirmação
         if: ${{ inputs.confirmacao != 'RECRIAR' }}
@@ -39,9 +36,11 @@ jobs:
           cache: npm
           cache-dependency-path: server/package-lock.json
       - run: npm ci
+        working-directory: server
       - name: Recriar dados de demonstração
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DATABASE_SSL: "true"
           JWT_SECRET: so-para-o-seed
+        working-directory: server
         run: npm run db:seed
