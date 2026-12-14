@@ -4,7 +4,6 @@ import { useAuth } from "../App.jsx";
 import { api, mensagemDeErro } from "../api.js";
 import { dataBR, moeda, moedaCurta, nomeMes, numero, periodoDoDia } from "../format.js";
 import { Aviso, Carregando, Contador, FaixaTarja, Icone, SeloValidade, Vazio } from "../components/ui.jsx";
-import { MarcaIcone } from "../components/Logo.jsx";
 import { GraficoArea, GraficoBarrasHorizontais, GraficoColunas, GraficoRosca } from "../components/Graficos.jsx";
 
 const PRAZOS = [30, 60, 90];
@@ -47,7 +46,6 @@ export default function Painel() {
         <>
           <section className="painel-indicadores escalonado">
             <div className="estoque-resumo">
-              <MarcaIcone tamanho={120} />
               <span className="estoque-rotulo">Valor do estoque a preço de custo</span>
               <strong className="estoque-valor"><Contador valor={Number(dados.resumo.valor_estoque)} formatar={moeda} duracao={1100} /></strong>
               <div className="estoque-detalhes">
@@ -223,7 +221,6 @@ export default function Painel() {
 function Indicador({ tom, icone, valor, rotulo, detalhe }) {
   return (
     <div className={`indicador tom-${tom}`}>
-      <div className="indicador-icone"><Icone nome={icone} /></div>
       <span className="indicador-valor"><Contador valor={valor} /></span>
       <div>
         <div className="indicador-rotulo">{rotulo}</div>

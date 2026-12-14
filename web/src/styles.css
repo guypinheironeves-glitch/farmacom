@@ -235,28 +235,22 @@ main { padding: 32px 36px 56px; }
 /* painel */
 .painel-indicadores { display: grid; grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
 .estoque-resumo {
-  background: linear-gradient(135deg, var(--lateral) 0%, var(--lateral-2) 100%); color: var(--claro); border-radius: var(--raio);
+  background: var(--lateral); color: var(--claro); border-radius: var(--raio);
   padding: 22px 22px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; position: relative; overflow: hidden;
 }
-.estoque-resumo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--alerta); transform-origin: left; animation: crescer-x 0.9s 0.2s var(--curva) both; }
-.estoque-resumo .marca-svg { position: absolute; right: -22px; bottom: -26px; opacity: 0.1; transform: rotate(12deg); }
 .estoque-rotulo { color: var(--lateral-texto); font-weight: 600; font-size: 0.88rem; }
 .estoque-valor { font-size: 2.05rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .estoque-detalhes { display: flex; flex-direction: column; gap: 2px; color: var(--lateral-texto); font-size: 0.88rem; }
 .estoque-detalhes strong { color: var(--claro); font-variant-numeric: tabular-nums; }
 .indicador {
-  display: flex; flex-direction: column; gap: 10px; background: var(--superficie); border-radius: var(--raio); padding: 18px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--superficie); border-radius: var(--raio); padding: 20px 20px 18px;
   box-shadow: var(--sombra); color: inherit; transition: transform 0.3s var(--curva), box-shadow 0.3s, background-color 0.35s;
 }
 a.indicador:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); text-decoration: none; }
-.indicador-icone { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
-.indicador-valor { font-size: 1.9rem; font-weight: 800; color: var(--titulo); line-height: 1; font-variant-numeric: tabular-nums; }
+.indicador-valor { font-size: 2.3rem; font-weight: 800; color: var(--titulo); line-height: 1; font-variant-numeric: tabular-nums; }
 .indicador-rotulo { font-weight: 700; font-size: 0.9rem; color: var(--texto); }
 .indicador-detalhe { color: var(--texto-2); font-size: 0.8rem; margin-top: 2px; }
-.tom-perigo .indicador-icone { background: var(--perigo-suave); color: var(--perigo-texto); }
 .tom-perigo .indicador-valor { color: var(--perigo-texto); }
-.tom-alerta .indicador-icone { background: var(--alerta-suave); color: var(--alerta-texto); }
-.tom-padrao .indicador-icone { background: var(--destaque-suave); color: var(--destaque-link); }
 .painel-graficos { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 20px; margin-bottom: 20px; }
 .painel-graficos .bloco { margin-bottom: 0; }
 
@@ -350,16 +344,17 @@ tfoot td { font-weight: 800; border-top: 2px solid var(--linha); border-bottom: 
 .linha-selos { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
 
 .selos { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.selo { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
-.selo-perigo { background: var(--perigo-suave); color: var(--perigo-texto); }
-.selo-alerta { background: var(--alerta-suave); color: var(--alerta-texto); }
-.selo-atencao { background: var(--atencao-suave); color: var(--atencao-texto); }
-.selo-ok { background: var(--ok-suave); color: var(--ok-texto); }
-.selo-neutro { background: var(--neutro-suave); color: var(--texto-2); }
-.selo-destaque { background: var(--destaque-suave); color: var(--destaque-link); }
+.selo { display: inline-flex; align-items: center; gap: 4px; font-size: 0.86rem; font-weight: 600; white-space: nowrap; }
+.selo-perigo { color: var(--perigo-texto); font-weight: 700; }
+.selo-alerta { color: var(--alerta-texto); }
+.selo-atencao { color: var(--atencao-texto); }
+.selo-ok, .selo-neutro { color: var(--texto-2); font-weight: 500; }
+.selo-destaque { color: var(--destaque-link); }
+.selo-frio { color: var(--frio-texto); }
+/* selos que imitam a embalagem: retângulo de canto reto, como impresso na caixa */
+.selo-controle, .selo-atm, .selo-fefo { padding: 1px 6px; border-radius: 3px; font-size: 0.72rem; font-weight: 700; }
 .selo-controle { background: var(--tarja-preta); color: #f5f5f5; }
-.selo-atm { background: transparent; color: var(--perigo-texto); box-shadow: inset 0 0 0 1.5px var(--perigo); }
-.selo-frio { background: var(--frio-suave); color: var(--frio-texto); }
+.selo-atm { color: var(--perigo-texto); box-shadow: inset 0 0 0 1.5px var(--perigo); }
 .selo-fefo { background: var(--destaque); color: var(--destaque-texto); margin-left: 8px; }
 .selo-generico {
   display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px;
@@ -583,13 +578,12 @@ legend { font-weight: 800; color: var(--titulo); margin-bottom: 10px; padding: 0
 .flutuante { position: absolute; color: var(--claro); opacity: 0.08; animation: flutuar var(--dur, 14s) ease-in-out infinite; animation-delay: var(--atraso, 0s); }
 .flutuante svg { display: block; }
 .login-chamada { color: var(--claro); font-size: 2.3rem; line-height: 1.15; max-width: 16ch; font-weight: 800; letter-spacing: -0.03em; animation: surgir 0.7s 0.1s var(--curva) both; }
-.login-lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; max-width: 46ch; color: var(--lateral-texto); }
-.login-lista li { display: flex; gap: 14px; align-items: flex-start; animation: surgir 0.6s var(--curva) both; }
+.login-lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; max-width: 50ch; color: var(--lateral-texto); border-top: 1px solid rgba(245, 245, 245, 0.14); }
+.login-lista li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(245, 245, 245, 0.14); line-height: 1.45; animation: surgir 0.6s var(--curva) both; }
+.login-lista strong { color: var(--claro); font-weight: 700; }
 .login-lista li:nth-child(1) { animation-delay: 0.25s; }
 .login-lista li:nth-child(2) { animation-delay: 0.35s; }
 .login-lista li:nth-child(3) { animation-delay: 0.45s; }
-.login-faixa { width: 5px; align-self: stretch; border-radius: 3px; flex-shrink: 0; }
-.login-faixa.faixa-preta { background: #0a0c0c; box-shadow: 0 0 0 1px rgba(245, 245, 245, 0.25); }
 .login-rodape { position: absolute !important; bottom: 24px; left: 64px; margin: 0; color: var(--lateral-texto); opacity: 0.8; font-size: 0.8rem; }
 .login-direita { display: flex; flex-direction: column; position: relative; }
 .login-topo { display: flex; justify-content: flex-end; padding: 18px 22px 0; }

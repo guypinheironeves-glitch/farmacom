@@ -85,9 +85,9 @@ export default function Login() {
         <Logo tamanho={48} claro />
         <h1 className="login-chamada">Saiba o que vence e o que acaba antes que vire prejuízo.</h1>
         <ul className="login-lista">
-          <li><span className="login-faixa faixa-vermelha" />Lotes e validades de cada medicamento, com a venda sempre pelo lote que vence primeiro</li>
-          <li><span className="login-faixa faixa-preta" />Receita obrigatória para controlados e antimicrobianos, com arquivo para o SNGPC</li>
-          <li><span className="login-faixa faixa-amarela" />Entrada pela nota fiscal, avisos diários, curva ABC e relatórios em PDF</li>
+          <li><strong>Validade</strong><span>Lotes e validades de cada medicamento, com a venda sempre pelo lote que vence primeiro</span></li>
+          <li><strong>Receita</strong><span>Receita obrigatória para controlados e antimicrobianos, com arquivo para o SNGPC</span></li>
+          <li><strong>Rotina</strong><span>Entrada pela nota fiscal, avisos diários, curva ABC e relatórios em PDF</span></li>
         </ul>
         <p className="login-rodape">Projeto do Desafio Unifacisa, curso de Análise e Desenvolvimento de Sistemas</p>
       </section>
