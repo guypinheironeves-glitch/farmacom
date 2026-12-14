@@ -173,7 +173,7 @@ button, input, select, textarea { font: inherit; }
 .usuario .sair:hover { color: var(--claro); background: rgba(245, 245, 245, 0.08); }
 
 .conteudo { flex: 1; min-width: 0; }
-main { padding: 32px 36px 56px; max-width: 1240px; }
+main { padding: 32px 36px 56px; }
 .pagina { animation: pagina-entrar 0.45s var(--curva) both; }
 .topo-movel, .fundo-menu { display: none; }
 
