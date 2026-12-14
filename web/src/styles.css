@@ -578,12 +578,40 @@ legend { font-weight: 800; color: var(--titulo); margin-bottom: 10px; padding: 0
 .flutuante { position: absolute; color: var(--claro); opacity: 0.08; animation: flutuar var(--dur, 14s) ease-in-out infinite; animation-delay: var(--atraso, 0s); }
 .flutuante svg { display: block; }
 .login-chamada { color: var(--claro); font-size: 2.3rem; line-height: 1.15; max-width: 16ch; font-weight: 800; letter-spacing: -0.03em; animation: surgir 0.7s 0.1s var(--curva) both; }
-.login-lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; max-width: 50ch; color: var(--lateral-texto); border-top: 1px solid rgba(245, 245, 245, 0.14); }
-.login-lista li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(245, 245, 245, 0.14); line-height: 1.45; animation: surgir 0.6s var(--curva) both; }
-.login-lista strong { color: var(--claro); font-weight: 700; }
-.login-lista li:nth-child(1) { animation-delay: 0.25s; }
-.login-lista li:nth-child(2) { animation-delay: 0.35s; }
-.login-lista li:nth-child(3) { animation-delay: 0.45s; }
+.login-centro { display: flex; flex-direction: column; gap: 40px; }
+.login-pontos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; max-width: 620px; animation: surgir 0.6s 0.5s var(--curva) both; }
+.login-pontos dt { color: var(--claro); font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+.login-pontos dd { margin: 0; color: var(--lateral-texto); font-size: 0.86rem; line-height: 1.45; }
+
+/* caixa de remédio do login */
+.caixa-cena { position: relative; width: 390px; max-width: 100%; }
+.caixa {
+  margin: 0; background: #f3f0e8; color: #1e2626; border-radius: 3px; overflow: hidden; transform: rotate(-2.5deg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 22px 44px -12px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.2);
+  animation: caixa-entrar 0.9s 0.15s var(--curva) both;
+}
+.caixa-generico { display: flex; align-items: center; gap: 10px; background: #f2c230; padding: 8px 14px; font-weight: 800; font-size: 0.7rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; }
+.caixa-generico small { margin-left: auto; font-weight: 600; font-size: 0.62rem; text-transform: none; letter-spacing: 0; }
+.caixa-g { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid #1e2626; border-radius: 3px; font-size: 1rem; }
+.caixa-corpo { position: relative; padding: 20px 18px 18px; min-height: 150px; }
+.caixa-nome { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.caixa-dose { font-weight: 700; margin-top: 6px; }
+.caixa-uso { font-size: 0.74rem; color: #4d5757; margin-top: 4px; }
+.caixa-carimbo {
+  position: absolute; right: 18px; bottom: 16px; display: flex; flex-direction: column; gap: 1px; text-align: left;
+  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+  color: #2d2a4a; opacity: 0.82; transform: rotate(1.5deg);
+}
+.caixa-carimbo span { display: block; overflow: hidden; white-space: nowrap; width: 0; animation: imprimir 0.45s steps(14, end) forwards; }
+.caixa-carimbo span:nth-child(1) { animation-delay: 0.9s; }
+.caixa-carimbo span:nth-child(2) { animation-delay: 1.3s; }
+.caixa-carimbo span:nth-child(3) { animation-delay: 1.7s; }
+.caixa-tarja { background: #c8323f; color: #fff; text-align: center; padding: 8px 12px 9px; font-weight: 800; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.caixa-tarja small { display: block; font-weight: 600; font-size: 0.6rem; letter-spacing: 0.02em; margin-top: 2px; opacity: 0.92; }
+.caixa-nota { position: absolute; left: calc(100% - 24px); bottom: 14px; width: 190px; color: var(--lateral-texto); animation: surgir-simples 0.6s 2.2s both; }
+.caixa-nota p { margin: 0 0 0 40px; font-size: 0.84rem; line-height: 1.4; }
+.caixa-seta { width: 84px; height: 42px; display: block; margin: 0 0 6px -4px; }
+.caixa-seta path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .login-rodape { position: absolute !important; bottom: 24px; left: 64px; margin: 0; color: var(--lateral-texto); opacity: 0.8; font-size: 0.8rem; }
 .login-direita { display: flex; flex-direction: column; position: relative; }
 .login-topo { display: flex; justify-content: flex-end; padding: 18px 22px 0; }
@@ -609,6 +637,8 @@ legend { font-weight: 800; color: var(--titulo); margin-bottom: 10px; padding: 0
 
 /* animações */
 @keyframes pagina-entrar { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes caixa-entrar { from { opacity: 0; transform: translateY(24px) rotate(-6deg); } to { opacity: 1; transform: rotate(-2.5deg); } }
+@keyframes imprimir { to { width: 14ch; } }
 @keyframes surgir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes surgir-simples { from { opacity: 0; } to { opacity: 1; } }
 @keyframes crescer-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
@@ -659,7 +689,7 @@ legend { font-weight: 800; color: var(--titulo); margin-bottom: 10px; padding: 0
   .tela-login { grid-template-columns: 1fr; }
   .login-lado { padding: 32px 24px 60px; gap: 20px; }
   .login-chamada { font-size: 1.7rem; }
-  .login-lista { display: none; }
+  .login-pontos, .caixa-cena { display: none; }
   .login-rodape { position: static !important; }
   .barra-filtros select, .filtro-busca { flex: 1 1 100%; max-width: none; width: 100%; }
   .estoque-valor { font-size: 1.8rem; }
@@ -677,3 +707,4 @@ legend { font-weight: 800; color: var(--titulo); margin-bottom: 10px; padding: 0
 .select-compacto { width: auto; padding: 6px 10px; font-size: 0.88rem; }
 .acoes-lote { white-space: nowrap; }
 .acoes-lote .botao + .botao { margin-left: 6px; }
+@media (max-width: 1400px) { .caixa-nota { display: none; } }
