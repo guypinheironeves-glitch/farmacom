@@ -17,17 +17,11 @@ Toda alteração passa por revisão antes de ir para a `main`. Os três integran
 - **Gabriel:** conduz as reuniões da Sprint e revisa as telas
 - **João Guilherme:** revisa os testes e acompanha a publicação no Render
 
-## Entregue depois do MVP
-
-- Cadastro de usuários com dois perfis (administrador e atendente)
-- Entrada de lotes pela nota fiscal de compra (XML da NF-e)
-- Geração do arquivo para o SNGPC, com conferência de pendências
-- Exportação de relatórios em PDF
-- Contagem de inventário e estorno de movimentações
-- Avisos diários por e-mail e WhatsApp
-
 ## Próximos passos
 
-- Validar o arquivo do SNGPC no ambiente de testes da Anvisa
+Já entregues: perfis de administrador e atendente, entrada pela NF-e, arquivo do SNGPC, relatórios em PDF e inventário.
+
+- Testes de usabilidade com a farmácia do piloto
 - Integração com o PDV e emissão de NFC-e
-- Tabelas de preço (PMC e PBM)
+- Tabela de preços (PMC) e convênios (PBM)
+- Validação do arquivo do SNGPC no ambiente de testes da Anvisa

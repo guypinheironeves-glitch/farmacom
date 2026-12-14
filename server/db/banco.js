@@ -18,7 +18,9 @@ export async function migrar() {
   const temControle = await pool.query("SELECT to_regclass('migracoes') AS t");
   if (!temControle.rows[0].t) {
     const antigo = await pool.query("SELECT to_regclass('usuarios') AS t");
-    if (antigo.rows[0].t) await resetar();
+    if (antigo.rows[0].t) {
+      throw new Error("O banco tem tabelas sem controle de migração. Faça backup e rode npm run db:seed para recriá-lo.");
+    }
     await pool.query("CREATE TABLE migracoes (nome VARCHAR(80) PRIMARY KEY, aplicada_em TIMESTAMPTZ NOT NULL DEFAULT now())");
   }
   const feitas = new Set((await pool.query("SELECT nome FROM migracoes")).rows.map((r) => r.nome));

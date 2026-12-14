@@ -14,12 +14,12 @@ services:
         value: "true"
       - key: JWT_SECRET
         generateValue: true
-      - key: AVISOS_CHAVE
-        generateValue: true
       - key: APP_TIMEZONE
         value: America/Sao_Paulo
       - key: CORS_ORIGIN
         sync: false
+      - key: AVISOS_CHAVE
+        generateValue: true
 
   - type: web
     name: farmacom-web

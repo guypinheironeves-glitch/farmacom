@@ -80,6 +80,10 @@ nfeRouter.post(
   wrap(async (req, res) => {
     const d = importarSchema.parse(req.body);
     const resultado = await transaction(async (db) => {
+      if (d.nota.chave) {
+        const dup = await db.query("SELECT 1 FROM notas_importadas WHERE chave = $1 FOR UPDATE", [d.nota.chave]);
+        if (dup.rowCount) throw new HttpError(409, "Esta nota já foi importada.");
+      }
       let fornecedorId = null;
       if (d.fornecedor.cnpj) {
         const existente = await db.query("SELECT id FROM fornecedores WHERE cnpj = $1", [d.fornecedor.cnpj]);
@@ -91,15 +95,6 @@ nfeRouter.post(
           [d.fornecedor.nome, d.fornecedor.cnpj || null, d.fornecedor.telefone || null]
         );
         fornecedorId = novo.rows[0].id;
-      }
-      if (d.nota.chave) {
-        // A chave é a trava: duas importações simultâneas da mesma nota não passam daqui
-        const registro = await db.query(
-          `INSERT INTO notas_importadas (chave, numero, fornecedor_id, usuario_id) VALUES ($1, $2, $3, $4)
-           ON CONFLICT (chave) DO NOTHING`,
-          [d.nota.chave, d.nota.numero || null, fornecedorId, req.usuario.id]
-        );
-        if (registro.rowCount === 0) throw new HttpError(409, "Esta nota já foi importada.");
       }
 
       let lotesCriados = 0;
@@ -123,6 +118,13 @@ nfeRouter.post(
           );
           unidades += l.quantidade;
         }
+      }
+      if (d.nota.chave) {
+        // A chave primária barra duas importações simultâneas da mesma nota
+        await db.query(
+          "INSERT INTO notas_importadas (chave, numero, fornecedor_id, usuario_id) VALUES ($1, $2, $3, $4)",
+          [d.nota.chave, d.nota.numero || null, fornecedorId, req.usuario.id]
+        );
       }
       return { fornecedor_id: fornecedorId, lotes_criados: lotesCriados, unidades };
     });

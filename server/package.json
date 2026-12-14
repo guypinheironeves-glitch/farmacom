@@ -10,10 +10,10 @@
     "start": "node src/index.js",
     "db:preparar": "node db/preparar.js",
     "db:seed": "node db/seed.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js"
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
